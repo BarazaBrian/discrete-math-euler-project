@@ -54,6 +54,46 @@ def has_euler_circuit(adjacency_list, n=10):
 
     return True
 
+# FIND EULER CIRCUIT
+
+def find_euler_circuit(adjacency_list, n=10):
+
+    adj = {v: list(neighbours) for v, neighbours in adjacency_list.items()}
+
+    for v in range(n):
+        if v not in adj:
+            adj[v] = []
+
+    start = next((v for v in range(n) if adj[v]), None)
+
+    if start is None:
+        return None
+
+    stack = [start]
+    circuit = []
+
+    while stack:
+
+        v = stack[-1]
+
+        if adj[v]:
+
+            u = adj[v].pop()
+            adj[u].remove(v)
+
+            stack.append(u)
+
+        else:
+            circuit.append(stack.pop())
+
+    circuit.reverse()
+
+    total_edges = sum(len(neighbours) for neighbours in adjacency_list.values()) // 2
+
+    if len(circuit) != total_edges + 1:
+        return None
+
+    return circuit
 
 
 # MAIN PROGRAM
@@ -81,6 +121,16 @@ def main():
 
     print("\nHas Euler Circuit:")
     print(euler)
+
+    if euler:
+
+        circuit = find_euler_circuit(adj)
+
+        print("\nEuler Circuit:")
+        print(circuit)
+
+    else:
+        print("\nNo Euler Circuit Found")
 
 if __name__ == "__main__":
     main()
