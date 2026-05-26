@@ -1,6 +1,5 @@
 import random
-from collections import defaultdict
-
+from collections import defaultdict, deque
 
 # GRAPH GENERATION
 
@@ -18,6 +17,29 @@ def generate_random_simple_graph(n=10, edge_probability=0.4):
                 edges.append((u, v))
 
     return dict(adjacency_list), edges
+# CONNECTIVITY CHECK USING BFS
+
+def is_connected(adjacency_list, n=10):
+
+    if n == 0:
+        return True
+
+    visited = set()
+    queue = deque([0])
+
+    visited.add(0)
+
+    while queue:
+
+        vertex = queue.popleft()
+
+        for neighbour in adjacency_list.get(vertex, []):
+
+            if neighbour not in visited:
+                visited.add(neighbour)
+                queue.append(neighbour)
+
+    return len(visited) == n
 
 
 # MAIN PROGRAM
@@ -36,6 +58,10 @@ def main():
     print("\nEdges:")
     print(edges)
 
+    connected = is_connected(adj)
+
+    print("\nConnected Graph:")
+    print(connected)
 
 if __name__ == "__main__":
     main()
