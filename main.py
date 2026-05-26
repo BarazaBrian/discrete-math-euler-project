@@ -41,6 +41,20 @@ def is_connected(adjacency_list, n=10):
 
     return len(visited) == n
 
+# EULER CIRCUIT CHECK
+
+def has_euler_circuit(adjacency_list, n=10):
+
+    for v in range(n):
+
+        degree = len(adjacency_list.get(v, []))
+
+        if degree % 2 != 0:
+            return False
+
+    return True
+
+
 
 # MAIN PROGRAM
 
@@ -62,6 +76,11 @@ def main():
 
     print("\nConnected Graph:")
     print(connected)
+
+    euler = has_euler_circuit(adj)
+
+    print("\nHas Euler Circuit:")
+    print(euler)
 
 if __name__ == "__main__":
     main()
