@@ -95,6 +95,29 @@ def find_euler_circuit(adjacency_list, n=10):
 
     return circuit
 
+# PROBABILITY ESTIMATION
+
+def estimate_euler_probability(num_simulations=10000, n=10, edge_probability=0.4):
+
+    connected_count = 0
+    euler_count = 0
+
+    for _ in range(num_simulations):
+
+        adj, _ = generate_random_simple_graph(n, edge_probability)
+
+        if is_connected(adj, n):
+
+            connected_count += 1
+
+            if has_euler_circuit(adj, n):
+                euler_count += 1
+
+    probability = euler_count / connected_count if connected_count > 0 else 0
+
+    return connected_count, euler_count, probability
+
+
 
 # MAIN PROGRAM
 
@@ -131,6 +154,15 @@ def main():
 
     else:
         print("\nNo Euler Circuit Found")
+
+    print("\nRunning probability simulation...")
+
+    connected_count, euler_count, probability = estimate_euler_probability()
+
+    print("\nConnected Graphs:", connected_count)
+    print("Eulerian Graphs:", euler_count)
+    print("Estimated Probability:", probability)
+
 
 if __name__ == "__main__":
     main()
